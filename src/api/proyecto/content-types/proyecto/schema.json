@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "proyectos",
+  "info": {
+    "singularName": "proyecto",
+    "pluralName": "proyectos",
+    "displayName": "Proyecto"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "codigo": {
+      "type": "string"
+    },
+    "titulo": {
+      "type": "text"
+    },
+    "idproyecto": {
+      "type": "integer"
+    },
+    "archivos": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "files"
+      ]
+    },
+    "objetivo_general": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::objetivo-general.objetivo-general"
+    }
+  }
+}

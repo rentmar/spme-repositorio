@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "objetivo_generals",
+  "info": {
+    "singularName": "objetivo-general",
+    "pluralName": "objetivo-generals",
+    "displayName": "Objetivo-general"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "codigo": {
+      "type": "string"
+    },
+    "descripcion": {
+      "type": "text"
+    },
+    "supuestos": {
+      "type": "text"
+    },
+    "riesgos": {
+      "type": "text"
+    },
+    "idobjetivogeneral": {
+      "type": "integer"
+    },
+    "tipo": {
+      "type": "string",
+      "default": "objetivogeneral"
+    },
+    "objetivo_especificos": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::objetivo-especifico.objetivo-especifico",
+      "mappedBy": "objetivo_general"
+    }
+  }
+}

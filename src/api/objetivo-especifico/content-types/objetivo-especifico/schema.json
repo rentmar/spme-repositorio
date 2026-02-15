@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "objetivo_especificos",
+  "info": {
+    "singularName": "objetivo-especifico",
+    "pluralName": "objetivo-especificos",
+    "displayName": "Objetivo-especifico"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "codigo": {
+      "type": "string"
+    },
+    "descripcion": {
+      "type": "text"
+    },
+    "supuestos": {
+      "type": "text"
+    },
+    "riesgos": {
+      "type": "text"
+    },
+    "idobjetivogeneral": {
+      "type": "integer"
+    },
+    "objetivo_general": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::objetivo-general.objetivo-general",
+      "inversedBy": "objetivo_especificos"
+    }
+  }
+}
