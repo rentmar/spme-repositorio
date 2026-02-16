@@ -23,7 +23,7 @@
     "riesgos": {
       "type": "text"
     },
-    "idobjetivogeneral": {
+    "id_objetivo_especifico": {
       "type": "integer"
     },
     "objetivo_general": {
@@ -31,6 +31,51 @@
       "relation": "manyToOne",
       "target": "api::objetivo-general.objetivo-general",
       "inversedBy": "objetivo_especificos"
+    },
+    "indicador_oes": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::indicador-oe.indicador-oe",
+      "mappedBy": "objetivo_especifico"
+    },
+    "resultado_oes": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::resultado-oe.resultado-oe",
+      "mappedBy": "objetivo_especifico"
+    },
+    "documentos": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "files"
+      ]
+    },
+    "videos": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "videos"
+      ]
+    },
+    "audios": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "audios"
+      ]
+    },
+    "imagenes": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "urls": {
+      "type": "component",
+      "component": "general.url",
+      "repeatable": true
     }
   }
 }

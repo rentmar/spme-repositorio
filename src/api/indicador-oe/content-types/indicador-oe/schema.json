@@ -1,0 +1,66 @@
+{
+  "kind": "collectionType",
+  "collectionName": "indicador_oes",
+  "info": {
+    "singularName": "indicador-oe",
+    "pluralName": "indicador-oes",
+    "displayName": "indicador_oe"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "codigo": {
+      "type": "string"
+    },
+    "Descripcion": {
+      "type": "text"
+    },
+    "tipo": {
+      "type": "string"
+    },
+    "id_indicador_oe": {
+      "type": "integer"
+    },
+    "documentos": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "files"
+      ]
+    },
+    "videos": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "videos"
+      ]
+    },
+    "audios": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "audios"
+      ]
+    },
+    "imagenes": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "objetivo_especifico": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::objetivo-especifico.objetivo-especifico",
+      "inversedBy": "indicador_oes"
+    },
+    "urls": {
+      "type": "component",
+      "component": "general.url",
+      "repeatable": true
+    }
+  }
+}

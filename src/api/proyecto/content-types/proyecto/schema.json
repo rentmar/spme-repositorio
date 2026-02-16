@@ -17,20 +17,52 @@
     "titulo": {
       "type": "text"
     },
-    "idproyecto": {
+    "id_proyecto": {
       "type": "integer"
     },
-    "archivos": {
+    "objetivo_general": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::objetivo-general.objetivo-general"
+    },
+    "actividades": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::actividad.actividad",
+      "mappedBy": "proyecto"
+    },
+    "documentos": {
       "type": "media",
       "multiple": true,
       "allowedTypes": [
         "files"
       ]
     },
-    "objetivo_general": {
-      "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::objetivo-general.objetivo-general"
+    "videos": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "videos"
+      ]
+    },
+    "audios": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "audios"
+      ]
+    },
+    "imagenes": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "urls": {
+      "type": "component",
+      "component": "general.url",
+      "repeatable": true
     }
   }
 }

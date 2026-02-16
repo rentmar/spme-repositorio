@@ -1,0 +1,66 @@
+{
+  "kind": "collectionType",
+  "collectionName": "producto_roes",
+  "info": {
+    "singularName": "producto-roe",
+    "pluralName": "producto-roes",
+    "displayName": "producto_roe"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "codigo": {
+      "type": "string"
+    },
+    "descripcion": {
+      "type": "text"
+    },
+    "supuestos": {
+      "type": "text"
+    },
+    "riesgos": {
+      "type": "text"
+    },
+    "tipo": {
+      "type": "string"
+    },
+    "id_producto_roe": {
+      "type": "integer"
+    },
+    "documentos": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "files"
+      ]
+    },
+    "videos": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "videos"
+      ]
+    },
+    "audios": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "audios"
+      ]
+    },
+    "imagenes": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "urls": {
+      "type": "component",
+      "component": "general.url",
+      "repeatable": true
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_general_urls",
+  "info": {
+    "displayName": "url",
+    "icon": "link"
+  },
+  "options": {},
+  "attributes": {
+    "url": {
+      "type": "string",
+      "required": true
+    },
+    "descripcion": {
+      "type": "string"
+    },
+    "tipo": {
+      "type": "enumeration",
+      "enum": [
+        "documentacion",
+        "evidencia",
+        "referencia",
+        "video",
+        "audio",
+        "imagen",
+        "manual",
+        "otro"
+      ]
+    }
+  },
+  "config": {}
+}

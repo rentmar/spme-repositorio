@@ -1,0 +1,78 @@
+{
+  "kind": "collectionType",
+  "collectionName": "resultado_ogs",
+  "info": {
+    "singularName": "resultado-og",
+    "pluralName": "resultado-ogs",
+    "displayName": "resultado_og"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "codigo": {
+      "type": "string"
+    },
+    "descripcion": {
+      "type": "text"
+    },
+    "supuestos": {
+      "type": "text"
+    },
+    "riesgos": {
+      "type": "text"
+    },
+    "tipo": {
+      "type": "string"
+    },
+    "id_resultado_og": {
+      "type": "integer"
+    },
+    "documentos": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "files"
+      ]
+    },
+    "videos": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "videos"
+      ]
+    },
+    "audios": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "audios"
+      ]
+    },
+    "imagenes": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "urls": {
+      "type": "component",
+      "component": "general.url",
+      "repeatable": true
+    },
+    "objetivo_general": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::objetivo-general.objetivo-general",
+      "inversedBy": "resultado_ogs"
+    },
+    "indicador_rogs": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::indicador-rog.indicador-rog",
+      "mappedBy": "resultado_og"
+    }
+  }
+}

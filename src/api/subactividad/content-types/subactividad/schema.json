@@ -1,0 +1,69 @@
+{
+  "kind": "collectionType",
+  "collectionName": "subactividades",
+  "info": {
+    "singularName": "subactividad",
+    "pluralName": "subactividades",
+    "displayName": "subactividad"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "codigo": {
+      "type": "string"
+    },
+    "titulo": {
+      "type": "text"
+    },
+    "descripcion": {
+      "type": "string"
+    },
+    "tipo": {
+      "type": "string"
+    },
+    "id_subactividad": {
+      "type": "integer"
+    },
+    "documentos": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "files"
+      ]
+    },
+    "videos": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "videos"
+      ]
+    },
+    "audios": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "audios"
+      ]
+    },
+    "imagenes": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "urls": {
+      "type": "component",
+      "component": "general.url",
+      "repeatable": true
+    },
+    "actividad": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::actividad.actividad",
+      "inversedBy": "subactividades"
+    }
+  }
+}

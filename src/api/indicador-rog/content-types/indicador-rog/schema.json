@@ -1,0 +1,66 @@
+{
+  "kind": "collectionType",
+  "collectionName": "indicador_rogs",
+  "info": {
+    "singularName": "indicador-rog",
+    "pluralName": "indicador-rogs",
+    "displayName": "indicador_rog"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "codigo": {
+      "type": "string"
+    },
+    "descripcion": {
+      "type": "text"
+    },
+    "tipo": {
+      "type": "string"
+    },
+    "id_indicador_rog": {
+      "type": "integer"
+    },
+    "documentos": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "files"
+      ]
+    },
+    "videos": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "videos"
+      ]
+    },
+    "audios": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "audios"
+      ]
+    },
+    "imagenes": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "resultado_og": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::resultado-og.resultado-og",
+      "inversedBy": "indicador_rogs"
+    },
+    "urls": {
+      "type": "component",
+      "component": "general.url",
+      "repeatable": true
+    }
+  }
+}

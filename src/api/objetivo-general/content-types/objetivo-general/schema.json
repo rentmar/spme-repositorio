@@ -23,18 +23,63 @@
     "riesgos": {
       "type": "text"
     },
-    "idobjetivogeneral": {
-      "type": "integer"
-    },
     "tipo": {
       "type": "string",
       "default": "objetivogeneral"
+    },
+    "id_objetivo_general": {
+      "type": "integer"
     },
     "objetivo_especificos": {
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::objetivo-especifico.objetivo-especifico",
       "mappedBy": "objetivo_general"
+    },
+    "indicador_ogs": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::indicador-og.indicador-og",
+      "mappedBy": "objetivo_general"
+    },
+    "resultado_ogs": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::resultado-og.resultado-og",
+      "mappedBy": "objetivo_general"
+    },
+    "documentos": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "files"
+      ]
+    },
+    "videos": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "videos"
+      ]
+    },
+    "audios": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "audios"
+      ]
+    },
+    "imagenes": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "urls": {
+      "type": "component",
+      "component": "general.url",
+      "repeatable": true
     }
   }
 }

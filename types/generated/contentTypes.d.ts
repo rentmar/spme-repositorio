@@ -430,6 +430,209 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiActividadActividad extends Struct.CollectionTypeSchema {
+  collectionName: 'actividads';
+  info: {
+    displayName: 'actividad';
+    pluralName: 'actividads';
+    singularName: 'actividad';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    audios: Schema.Attribute.Media<'audios', true>;
+    codigo: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    documentos: Schema.Attribute.Media<'files', true>;
+    id_actividad: Schema.Attribute.Integer;
+    imagenes: Schema.Attribute.Media<'images', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::actividad.actividad'
+    > &
+      Schema.Attribute.Private;
+    nombreCorto: Schema.Attribute.Text;
+    proyecto: Schema.Attribute.Relation<'manyToOne', 'api::proyecto.proyecto'>;
+    publishedAt: Schema.Attribute.DateTime;
+    subactividades: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::subactividad.subactividad'
+    >;
+    tipo: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    urls: Schema.Attribute.Component<'general.url', true>;
+    videos: Schema.Attribute.Media<'videos', true>;
+  };
+}
+
+export interface ApiIndicadorOeIndicadorOe extends Struct.CollectionTypeSchema {
+  collectionName: 'indicador_oes';
+  info: {
+    displayName: 'indicador_oe';
+    pluralName: 'indicador-oes';
+    singularName: 'indicador-oe';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    audios: Schema.Attribute.Media<'audios', true>;
+    codigo: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    Descripcion: Schema.Attribute.Text;
+    documentos: Schema.Attribute.Media<'files', true>;
+    id_indicador_oe: Schema.Attribute.Integer;
+    imagenes: Schema.Attribute.Media<'images', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::indicador-oe.indicador-oe'
+    > &
+      Schema.Attribute.Private;
+    objetivo_especifico: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::objetivo-especifico.objetivo-especifico'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    tipo: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    urls: Schema.Attribute.Component<'general.url', true>;
+    videos: Schema.Attribute.Media<'videos', true>;
+  };
+}
+
+export interface ApiIndicadorOgIndicadorOg extends Struct.CollectionTypeSchema {
+  collectionName: 'indicador_ogs';
+  info: {
+    displayName: 'indicador_og';
+    pluralName: 'indicador-ogs';
+    singularName: 'indicador-og';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    audios: Schema.Attribute.Media<'audios', true>;
+    codigo: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    descripcion: Schema.Attribute.Text;
+    documentos: Schema.Attribute.Media<'files', true>;
+    id_indicador_og: Schema.Attribute.Integer;
+    imagenes: Schema.Attribute.Media<'images', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::indicador-og.indicador-og'
+    > &
+      Schema.Attribute.Private;
+    objetivo_general: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::objetivo-general.objetivo-general'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    tipo: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    urls: Schema.Attribute.Component<'general.url', true>;
+    videos: Schema.Attribute.Media<'videos', true>;
+  };
+}
+
+export interface ApiIndicadorRoeIndicadorRoe
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'indicador_roes';
+  info: {
+    displayName: 'indicador_roe';
+    pluralName: 'indicador-roes';
+    singularName: 'indicador-roe';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    audios: Schema.Attribute.Media<'audios', true>;
+    codigo: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    descripcion: Schema.Attribute.Text;
+    documentos: Schema.Attribute.Media<'files', true>;
+    id_indicador_roe: Schema.Attribute.Integer;
+    imagenes: Schema.Attribute.Media<'images', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::indicador-roe.indicador-roe'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    resultado_oe: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::resultado-oe.resultado-oe'
+    >;
+    tipo: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    urls: Schema.Attribute.Component<'general.url', true>;
+    videos: Schema.Attribute.Media<'videos', true>;
+  };
+}
+
+export interface ApiIndicadorRogIndicadorRog
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'indicador_rogs';
+  info: {
+    displayName: 'indicador_rog';
+    pluralName: 'indicador-rogs';
+    singularName: 'indicador-rog';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    audios: Schema.Attribute.Media<'audios', true>;
+    codigo: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    descripcion: Schema.Attribute.Text;
+    documentos: Schema.Attribute.Media<'files', true>;
+    id_indicador_rog: Schema.Attribute.Integer;
+    imagenes: Schema.Attribute.Media<'images', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::indicador-rog.indicador-rog'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    resultado_og: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::resultado-og.resultado-og'
+    >;
+    tipo: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    urls: Schema.Attribute.Component<'general.url', true>;
+    videos: Schema.Attribute.Media<'videos', true>;
+  };
+}
+
 export interface ApiObjetivoEspecificoObjetivoEspecifico
   extends Struct.CollectionTypeSchema {
   collectionName: 'objetivo_especificos';
@@ -442,12 +645,19 @@ export interface ApiObjetivoEspecificoObjetivoEspecifico
     draftAndPublish: true;
   };
   attributes: {
+    audios: Schema.Attribute.Media<'audios', true>;
     codigo: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     descripcion: Schema.Attribute.Text;
-    idobjetivogeneral: Schema.Attribute.Integer;
+    documentos: Schema.Attribute.Media<'files', true>;
+    id_objetivo_especifico: Schema.Attribute.Integer;
+    imagenes: Schema.Attribute.Media<'images', true>;
+    indicador_oes: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::indicador-oe.indicador-oe'
+    >;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -459,11 +669,17 @@ export interface ApiObjetivoEspecificoObjetivoEspecifico
       'api::objetivo-general.objetivo-general'
     >;
     publishedAt: Schema.Attribute.DateTime;
+    resultado_oes: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::resultado-oe.resultado-oe'
+    >;
     riesgos: Schema.Attribute.Text;
     supuestos: Schema.Attribute.Text;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    urls: Schema.Attribute.Component<'general.url', true>;
+    videos: Schema.Attribute.Media<'videos', true>;
   };
 }
 
@@ -479,12 +695,19 @@ export interface ApiObjetivoGeneralObjetivoGeneral
     draftAndPublish: true;
   };
   attributes: {
+    audios: Schema.Attribute.Media<'audios', true>;
     codigo: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     descripcion: Schema.Attribute.Text;
-    idobjetivogeneral: Schema.Attribute.Integer;
+    documentos: Schema.Attribute.Media<'files', true>;
+    id_objetivo_general: Schema.Attribute.Integer;
+    imagenes: Schema.Attribute.Media<'images', true>;
+    indicador_ogs: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::indicador-og.indicador-og'
+    >;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -496,6 +719,10 @@ export interface ApiObjetivoGeneralObjetivoGeneral
       'api::objetivo-especifico.objetivo-especifico'
     >;
     publishedAt: Schema.Attribute.DateTime;
+    resultado_ogs: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::resultado-og.resultado-og'
+    >;
     riesgos: Schema.Attribute.Text;
     supuestos: Schema.Attribute.Text;
     tipo: Schema.Attribute.String &
@@ -503,6 +730,46 @@ export interface ApiObjetivoGeneralObjetivoGeneral
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    urls: Schema.Attribute.Component<'general.url', true>;
+    videos: Schema.Attribute.Media<'videos', true>;
+  };
+}
+
+export interface ApiProductoRoeProductoRoe extends Struct.CollectionTypeSchema {
+  collectionName: 'producto_roes';
+  info: {
+    displayName: 'producto_roe';
+    pluralName: 'producto-roes';
+    singularName: 'producto-roe';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    audios: Schema.Attribute.Media<'audios', true>;
+    codigo: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    descripcion: Schema.Attribute.Text;
+    documentos: Schema.Attribute.Media<'files', true>;
+    id_producto_roe: Schema.Attribute.Integer;
+    imagenes: Schema.Attribute.Media<'images', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::producto-roe.producto-roe'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    riesgos: Schema.Attribute.Text;
+    supuestos: Schema.Attribute.Text;
+    tipo: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    urls: Schema.Attribute.Component<'general.url', true>;
+    videos: Schema.Attribute.Media<'videos', true>;
   };
 }
 
@@ -517,12 +784,18 @@ export interface ApiProyectoProyecto extends Struct.CollectionTypeSchema {
     draftAndPublish: false;
   };
   attributes: {
-    archivos: Schema.Attribute.Media<'files', true>;
+    actividades: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::actividad.actividad'
+    >;
+    audios: Schema.Attribute.Media<'audios', true>;
     codigo: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    idproyecto: Schema.Attribute.Integer;
+    documentos: Schema.Attribute.Media<'files', true>;
+    id_proyecto: Schema.Attribute.Integer;
+    imagenes: Schema.Attribute.Media<'images', true>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -538,6 +811,142 @@ export interface ApiProyectoProyecto extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    urls: Schema.Attribute.Component<'general.url', true>;
+    videos: Schema.Attribute.Media<'videos', true>;
+  };
+}
+
+export interface ApiResultadoOeResultadoOe extends Struct.CollectionTypeSchema {
+  collectionName: 'resultado_oes';
+  info: {
+    displayName: 'resultado_oe';
+    pluralName: 'resultado-oes';
+    singularName: 'resultado-oe';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    audios: Schema.Attribute.Media<'audios', true>;
+    codigo: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    descripcion: Schema.Attribute.Text;
+    documentos: Schema.Attribute.Media<'files', true>;
+    id_resultado_oe: Schema.Attribute.Integer;
+    imagenes: Schema.Attribute.Media<'images', true>;
+    indicador_roes: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::indicador-roe.indicador-roe'
+    >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::resultado-oe.resultado-oe'
+    > &
+      Schema.Attribute.Private;
+    objetivo_especifico: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::objetivo-especifico.objetivo-especifico'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    riesgos: Schema.Attribute.Text;
+    supuestos: Schema.Attribute.Text;
+    tipo: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    urls: Schema.Attribute.Component<'general.url', true>;
+    videos: Schema.Attribute.Media<'videos', true>;
+  };
+}
+
+export interface ApiResultadoOgResultadoOg extends Struct.CollectionTypeSchema {
+  collectionName: 'resultado_ogs';
+  info: {
+    displayName: 'resultado_og';
+    pluralName: 'resultado-ogs';
+    singularName: 'resultado-og';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    audios: Schema.Attribute.Media<'audios', true>;
+    codigo: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    descripcion: Schema.Attribute.Text;
+    documentos: Schema.Attribute.Media<'files', true>;
+    id_resultado_og: Schema.Attribute.Integer;
+    imagenes: Schema.Attribute.Media<'images', true>;
+    indicador_rogs: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::indicador-rog.indicador-rog'
+    >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::resultado-og.resultado-og'
+    > &
+      Schema.Attribute.Private;
+    objetivo_general: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::objetivo-general.objetivo-general'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    riesgos: Schema.Attribute.Text;
+    supuestos: Schema.Attribute.Text;
+    tipo: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    urls: Schema.Attribute.Component<'general.url', true>;
+    videos: Schema.Attribute.Media<'videos', true>;
+  };
+}
+
+export interface ApiSubactividadSubactividad
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'subactividades';
+  info: {
+    displayName: 'subactividad';
+    pluralName: 'subactividades';
+    singularName: 'subactividad';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    actividad: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::actividad.actividad'
+    >;
+    audios: Schema.Attribute.Media<'audios', true>;
+    codigo: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    descripcion: Schema.Attribute.String;
+    documentos: Schema.Attribute.Media<'files', true>;
+    id_subactividad: Schema.Attribute.Integer;
+    imagenes: Schema.Attribute.Media<'images', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::subactividad.subactividad'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    tipo: Schema.Attribute.String;
+    titulo: Schema.Attribute.Text;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    urls: Schema.Attribute.Component<'general.url', true>;
+    videos: Schema.Attribute.Media<'videos', true>;
   };
 }
 
@@ -1052,9 +1461,18 @@ declare module '@strapi/strapi' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
+      'api::actividad.actividad': ApiActividadActividad;
+      'api::indicador-oe.indicador-oe': ApiIndicadorOeIndicadorOe;
+      'api::indicador-og.indicador-og': ApiIndicadorOgIndicadorOg;
+      'api::indicador-roe.indicador-roe': ApiIndicadorRoeIndicadorRoe;
+      'api::indicador-rog.indicador-rog': ApiIndicadorRogIndicadorRog;
       'api::objetivo-especifico.objetivo-especifico': ApiObjetivoEspecificoObjetivoEspecifico;
       'api::objetivo-general.objetivo-general': ApiObjetivoGeneralObjetivoGeneral;
+      'api::producto-roe.producto-roe': ApiProductoRoeProductoRoe;
       'api::proyecto.proyecto': ApiProyectoProyecto;
+      'api::resultado-oe.resultado-oe': ApiResultadoOeResultadoOe;
+      'api::resultado-og.resultado-og': ApiResultadoOgResultadoOg;
+      'api::subactividad.subactividad': ApiSubactividadSubactividad;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;
