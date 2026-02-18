@@ -20,11 +20,6 @@
     "id_proyecto": {
       "type": "integer"
     },
-    "objetivo_general": {
-      "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::objetivo-general.objetivo-general"
-    },
     "actividades": {
       "type": "relation",
       "relation": "oneToMany",
@@ -63,6 +58,12 @@
       "type": "component",
       "component": "general.url",
       "repeatable": true
+    },
+    "objetivo_general": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::objetivo-general.objetivo-general",
+      "mappedBy": "proyecto"
     }
   }
 }

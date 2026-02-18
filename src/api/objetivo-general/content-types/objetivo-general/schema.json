@@ -80,6 +80,12 @@
       "type": "component",
       "component": "general.url",
       "repeatable": true
+    },
+    "proyecto": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::proyecto.proyecto",
+      "inversedBy": "objetivo_general"
     }
   }
 }

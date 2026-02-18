@@ -718,6 +718,7 @@ export interface ApiObjetivoGeneralObjetivoGeneral
       'oneToMany',
       'api::objetivo-especifico.objetivo-especifico'
     >;
+    proyecto: Schema.Attribute.Relation<'oneToOne', 'api::proyecto.proyecto'>;
     publishedAt: Schema.Attribute.DateTime;
     resultado_ogs: Schema.Attribute.Relation<
       'oneToMany',
